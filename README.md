@@ -28,7 +28,7 @@ For a wrong time or park, include the nearest street corner or town. This page i
 
 Walking times are estimates at about 3 miles per hour. The map assumes you can walk along most roads, even where there may be no sidewalk, so don't use it to plan a safe route.
 
-The park list comes from OpenStreetMap, a public map that volunteers edit. Some parks may be missing, and a few places shown may not be open to the public.
+Forest preserves and state parks come from Lake County's official boundaries. Local parks come from the county's park list and from OpenStreetMap, a public map that volunteers edit. Some local parks may be missing, and a few places shown may not be open to the public.
 
 ## If something goes wrong
 
@@ -38,4 +38,4 @@ The park list comes from OpenStreetMap, a public map that volunteers edit. Some 
 
 ## Sources
 
-Streets and parks: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), with state extracts by Geofabrik. County boundary and water: US Census Bureau. Background map: [OpenFreeMap](https://openfreemap.org). Map software: MapLibre GL JS and h3-js, both open source.
+Preserves, state parks and municipal parks: Lake County, Illinois. Streets and other local parks: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), with state extracts by Geofabrik. County boundary and water: US Census Bureau. Background map: [OpenFreeMap](https://openfreemap.org). Map software: MapLibre GL JS and h3-js, both open source.

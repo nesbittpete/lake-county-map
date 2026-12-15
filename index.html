@@ -53,7 +53,7 @@ h2 { font-size:14px; margin:0 0 4px; color:var(--muted); font-weight:500; }
       <div class="body" id="body-greenspace-walk" hidden>
         <ul><li><span class="swatch" style="background:#0b4a2b"></span>5 min or less</li><li><span class="swatch" style="background:#1f7a45"></span>5 to 10 min</li><li><span class="swatch" style="background:#3f9a5e"></span>10 to 15 min</li><li><span class="swatch" style="background:#6fb783"></span>15 to 20 min</li><li><span class="swatch" style="background:#a3d3ab"></span>20 to 30 min</li><li><span class="swatch" style="background:#e8e4de"></span>Over 30 min</li></ul>
         <p class="hint">Click the map for details about a spot.</p>
-        <p>Estimates from OpenStreetMap at about 3 mph. Many roads have no sidewalk data, so some routes may not be comfortable or safe to walk. Map data from 2026-12-14.</p>
+        <p>Estimates at about 3 mph. Greenspace comes from Lake County and OpenStreetMap, streets from OpenStreetMap. Many roads have no sidewalk data, so some routes may not be comfortable or safe to walk. OpenStreetMap data from 2026-12-14.</p>
       </div>
     </section>
   
@@ -63,7 +63,7 @@ h2 { font-size:14px; margin:0 0 4px; color:var(--muted); font-weight:500; }
       <div class="body" id="body-greenspace-hexes" hidden>
         <ul><li><span class="swatch" style="background:#6a4ce2"></span>Public greenspace</li></ul>
         <p class="hint">Click the map for details about a spot.</p>
-        <p>A hexagon counts when its center falls inside a park or preserve. Small or narrow parks that sit between centers don&#39;t appear here, but the walking times still include them. Map data from 2026-12-14.</p>
+        <p>A hexagon counts when its center falls inside a park or preserve. Small or narrow parks that sit between centers don&#39;t appear here, but the walking times still include them. OpenStreetMap data from 2026-12-14.</p>
       </div>
     </section>
   
@@ -73,7 +73,7 @@ h2 { font-size:14px; margin:0 0 4px; color:var(--muted); font-weight:500; }
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/h3-js.umd.js"></script>
 <script>
-const LAYERS = [{"breaks": [5, 10, 15, 20, 30], "colors": ["#0b4a2b", "#1f7a45", "#3f9a5e", "#6fb783", "#a3d3ab", "#e8e4de"], "description": "Estimated walking time to the nearest public park or preserve.", "file": "data/greenspace-walk.json", "id": "greenspace-walk", "labels": ["5 min or less", "5 to 10 min", "10 to 15 min", "15 to 20 min", "20 to 30 min", "Over 30 min"], "note": "Estimates from OpenStreetMap at about 3 mph. Many roads have no sidewalk data, so some routes may not be comfortable or safe to walk.", "on_by_default": false, "place_label": "Nearest greenspace", "title": "Walk to greenspace", "unit": "min walk", "zero_label": "Inside greenspace"}, {"breaks": [], "category": true, "colors": ["#6a4ce2"], "description": "Hexagons counted as inside a public park or preserve.", "file": "data/greenspace-hexes.json", "id": "greenspace-hexes", "labels": ["Public greenspace"], "none_label": "Not greenspace", "note": "A hexagon counts when its center falls inside a park or preserve. Small or narrow parks that sit between centers don\u0027t appear here, but the walking times still include them.", "on_by_default": false, "title": "Public greenspace"}];
+const LAYERS = [{"breaks": [5, 10, 15, 20, 30], "colors": ["#0b4a2b", "#1f7a45", "#3f9a5e", "#6fb783", "#a3d3ab", "#e8e4de"], "description": "Estimated walking time to the nearest public park or preserve.", "file": "data/greenspace-walk.json", "id": "greenspace-walk", "labels": ["5 min or less", "5 to 10 min", "10 to 15 min", "15 to 20 min", "20 to 30 min", "Over 30 min"], "note": "Estimates at about 3 mph. Greenspace comes from Lake County and OpenStreetMap, streets from OpenStreetMap. Many roads have no sidewalk data, so some routes may not be comfortable or safe to walk.", "on_by_default": false, "place_label": "Nearest greenspace", "title": "Walk to greenspace", "unit": "min walk", "zero_label": "Inside greenspace"}, {"breaks": [], "category": true, "colors": ["#6a4ce2"], "description": "Hexagons counted as inside a public park or preserve.", "file": "data/greenspace-hexes.json", "id": "greenspace-hexes", "labels": ["Public greenspace"], "none_label": "Not greenspace", "note": "A hexagon counts when its center falls inside a park or preserve. Small or narrow parks that sit between centers don\u0027t appear here, but the walking times still include them.", "on_by_default": false, "title": "Public greenspace"}];
 const BOUNDS = [-88.1998, 42.1523, -87.7591, 42.4962];
 const RES = 10;
 const status = document.getElementById("status");
