@@ -11,6 +11,7 @@ This map shows how long it takes to walk to the nearest public park or preserve 
 3. Read the colors. Dark green means a park is 5 minutes away or less. Pale gray means the walk is over 30 minutes.
 4. Zoom in to a place you know. Use the **+** and **−** buttons, or pinch on a phone, and drag to move around.
 5. Click or tap a spot to see its walking time and the name of the nearest park or preserve.
+6. Tick **Public greenspace** to see the parks and preserves themselves in violet. On a phone, scroll down in the panel to find it. You can turn on both layers at once.
 
 ## Tell us what you think
 
@@ -31,7 +32,7 @@ The park list comes from OpenStreetMap, a public map that volunteers edit. Some 
 
 ## If something goes wrong
 
-- **The map has no color:** check that **Walk to greenspace** is ticked, then wait a few seconds.
+- **The map has no color:** check that at least one layer is ticked, then wait a few seconds.
 - **The page is blank or stuck:** reload it, or try another browser.
 - **You see a list of files:** you are on the project page. Use the **Open the map** link at the top of this README.
 

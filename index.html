@@ -57,13 +57,23 @@ h2 { font-size:14px; margin:0 0 4px; color:var(--muted); font-weight:500; }
       </div>
     </section>
   
+    <section class="layer">
+      <label><input type="checkbox" data-layer="greenspace-hexes" autocomplete="off">Public greenspace</label>
+      <p>Hexagons counted as inside a public park or preserve.</p>
+      <div class="body" id="body-greenspace-hexes" hidden>
+        <ul><li><span class="swatch" style="background:#6a4ce2"></span>Public greenspace</li></ul>
+        <p class="hint">Click the map for details about a spot.</p>
+        <p>A hexagon counts when its center falls inside a park or preserve. Small or narrow parks that sit between centers don&#39;t appear here, but the walking times still include them. Map data from 2026-12-14.</p>
+      </div>
+    </section>
+  
   </div>
   <p id="status" role="status"></p>
 </main>
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/h3-js.umd.js"></script>
 <script>
-const LAYERS = [{"breaks": [5, 10, 15, 20, 30], "colors": ["#0b4a2b", "#1f7a45", "#3f9a5e", "#6fb783", "#a3d3ab", "#e8e4de"], "description": "Estimated walking time to the nearest public park or preserve.", "file": "data/greenspace-walk.json", "id": "greenspace-walk", "labels": ["5 min or less", "5 to 10 min", "10 to 15 min", "15 to 20 min", "20 to 30 min", "Over 30 min"], "note": "Estimates from OpenStreetMap at about 3 mph. Many roads have no sidewalk data, so some routes may not be comfortable or safe to walk.", "on_by_default": false, "place_label": "Nearest greenspace", "title": "Walk to greenspace", "unit": "min walk", "zero_label": "Inside greenspace"}];
+const LAYERS = [{"breaks": [5, 10, 15, 20, 30], "colors": ["#0b4a2b", "#1f7a45", "#3f9a5e", "#6fb783", "#a3d3ab", "#e8e4de"], "description": "Estimated walking time to the nearest public park or preserve.", "file": "data/greenspace-walk.json", "id": "greenspace-walk", "labels": ["5 min or less", "5 to 10 min", "10 to 15 min", "15 to 20 min", "20 to 30 min", "Over 30 min"], "note": "Estimates from OpenStreetMap at about 3 mph. Many roads have no sidewalk data, so some routes may not be comfortable or safe to walk.", "on_by_default": false, "place_label": "Nearest greenspace", "title": "Walk to greenspace", "unit": "min walk", "zero_label": "Inside greenspace"}, {"breaks": [], "category": true, "colors": ["#6a4ce2"], "description": "Hexagons counted as inside a public park or preserve.", "file": "data/greenspace-hexes.json", "id": "greenspace-hexes", "labels": ["Public greenspace"], "none_label": "Not greenspace", "note": "A hexagon counts when its center falls inside a park or preserve. Small or narrow parks that sit between centers don\u0027t appear here, but the walking times still include them.", "on_by_default": false, "title": "Public greenspace"}];
 const BOUNDS = [-88.1998, 42.1523, -87.7591, 42.4962];
 const RES = 10;
 const status = document.getElementById("status");
@@ -101,11 +111,13 @@ async function add(meta) {
       geometry:{ type:"Polygon", coordinates:[h3.cellToBoundary(c, true)] } });
   });
   map.addSource(meta.id, { type:"geojson", data:{ type:"FeatureCollection", features }, tolerance:0.2, maxzoom:14 });
-  const color = ["step", ["get","v"], meta.colors[0]];
+  const color = meta.breaks.length ? ["step", ["get","v"], meta.colors[0]] : meta.colors[0];
   // Upper edges are inclusive: exactly 5.0 belongs to "5 or less".
   meta.breaks.forEach((b, i) => color.push(b + 0.05, meta.colors[i+1]));
   map.addLayer({ id:meta.id, type:"fill", source:meta.id,
     paint:{ "fill-color":color, "fill-opacity":["interpolate",["linear"],["zoom"],10,0.85,15,0.6], "fill-antialias":false } }, beforeId());
+  // Keep the listed drawing order, whichever layer was switched on first.
+  LAYERS.forEach(m => { if (map.getLayer(m.id)) map.moveLayer(m.id, beforeId()); });
   return data;
 }
 
@@ -136,10 +148,11 @@ map.on("click", e => {
     const d = state[m.id].data, v = d.values[i], row = el("div", "");
     row.className = "pop";
     const p = d.place && d.place[i] >= 0 ? d.places[d.place[i]] : null;
-    if (v === null) row.append(el("strong", "No data"));
+    if (v === null) row.append(el("strong", m.none_label || "No data"));
+    else if (m.category) row.append(el("strong", m.labels[m.breaks.filter(b => v >= b + 0.05).length]));
     else if (v === 0 && m.zero_label) row.append(el("strong", m.zero_label));
     else row.append(el("strong", (v < 1 ? "Under 1" : "About " + Math.round(v)) + " " + m.unit));
-    if (p) row.append(el("span", v === 0 && m.zero_label ? "" : m.place_label), el("div", p));
+    if (p) row.append(el("span", v === 0 && m.zero_label ? "" : m.place_label || ""), el("div", p));
     box.append(row);
   });
   popup.setLngLat(e.lngLat).setDOMContent(box).addTo(map);
