@@ -1,0 +1,40 @@
+# Lake County, Illinois map
+
+**[Open the map](https://nesbittpete.github.io/lake-county-map/)**
+
+This map shows how long it takes to walk to the nearest public park or preserve from places across Lake County. It runs in your web browser on a computer or phone. You don't need an account, and there is nothing to install or download.
+
+## Try it
+
+1. [Open the map](https://nesbittpete.github.io/lake-county-map/).
+2. Tick **Walk to greenspace**. The county fills with color after a few seconds.
+3. Read the colors. Dark green means a park is 5 minutes away or less. Pale gray means the walk is over 30 minutes.
+4. Zoom in to a place you know. Use the **+** and **−** buttons, or pinch on a phone, and drag to move around.
+5. Click or tap a spot to see its walking time and the name of the nearest park or preserve.
+
+## Tell us what you think
+
+Reply to the person who sent you this link. These questions help most:
+
+- What did you expect to happen that didn't?
+- Does the walking time look right for a place you know?
+- Is a park missing, or is something shown as a park that isn't open to the public?
+- What else would you like the map to show?
+
+For a wrong time or park, include the nearest street corner or town. This page is public, so don't post your home address here.
+
+## What to keep in mind
+
+Walking times are estimates at about 3 miles per hour. The map assumes you can walk along most roads, even where there may be no sidewalk, so don't use it to plan a safe route.
+
+The park list comes from OpenStreetMap, a public map that volunteers edit. Some parks may be missing, and a few places shown may not be open to the public.
+
+## If something goes wrong
+
+- **The map has no color:** check that **Walk to greenspace** is ticked, then wait a few seconds.
+- **The page is blank or stuck:** reload it, or try another browser.
+- **You see a list of files:** you are on the project page. Use the **Open the map** link at the top of this README.
+
+## Sources
+
+Streets and parks: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), with state extracts by Geofabrik. County boundary and water: US Census Bureau. Background map: [OpenFreeMap](https://openfreemap.org). Map software: MapLibre GL JS and h3-js, both open source.
